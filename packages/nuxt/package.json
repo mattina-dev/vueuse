@@ -1,7 +1,7 @@
 {
   "name": "@vueuse/nuxt",
   "type": "module",
-  "version": "15.0.0",
+  "version": "15.1.0",
   "description": "VueUse Nuxt Module",
   "author": "Anthony Fu <https://github.com/antfu>",
   "license": "MIT",
@@ -38,7 +38,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsdown --config-loader unrun",
+    "build": "node init && tsdown --config-loader unrun",
     "prepack": "pnpm run build"
   },
   "peerDependencies": {
