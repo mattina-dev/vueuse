@@ -679,6 +679,32 @@ describe('useFetch', () => {
     })
   })
 
+  it('should keep the latest request timeout when an aborted request settles', async () => {
+    vi.useFakeTimers()
+    const { abort, aborted, execute } = useFetch(baseUrl, {
+      immediate: false,
+      timeout: 10,
+      fetch: (_input, init) => new Promise<Response>((_resolve, reject) => {
+        const signal = init?.signal
+        signal?.addEventListener('abort', () => reject(signal.reason), { once: true })
+      }),
+    })
+
+    try {
+      const firstRequest = execute()
+      const secondRequest = execute()
+      await firstRequest
+
+      await vi.advanceTimersByTimeAsync(10)
+      expect(aborted.value).toBe(true)
+      await secondRequest
+    }
+    finally {
+      abort()
+      vi.useRealTimers()
+    }
+  })
+
   it('should not abort request when timeout is not reached', async () => {
     const { data } = useFetch(jsonUrl, { timeout: 100 }).json()
     await vi.waitFor(() => expect(data.value).toEqual(jsonMessage))
