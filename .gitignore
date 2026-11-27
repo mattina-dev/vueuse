@@ -31,3 +31,4 @@ coverage
 packages/**/__screenshots__
 .vitest-attachments
 .vitest
+config.bat
