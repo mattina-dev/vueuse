@@ -40,7 +40,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "node init && tsdown",
     "prepack": "pnpm run build"
   },
   "peerDependencies": {

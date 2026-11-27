@@ -1,9 +1,7 @@
 {
-  "recommendations": [
-    "dbaeumer.vscode-eslint",
-    "bierner.lit-html",
-    "antfu.vite",
-    "vitest.explorer",
-    "antfu.pnpm-catalog-lens"
-  ]
+    "recommendations": [
+        "myml.vscode-markdown-plantuml-preview",
+        "esbenp.prettier-vscode",
+        "jebbs.plantuml"
+    ]
 }

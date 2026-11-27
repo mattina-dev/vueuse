@@ -38,7 +38,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsdown --config-loader unrun",
+    "build": "node init && tsdown --config-loader unrun",
     "prepack": "pnpm run build"
   },
   "peerDependencies": {
